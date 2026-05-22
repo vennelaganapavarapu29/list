@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Smart Daily Goal Tracker</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#0f172a,#1e1b4b,#312e81);
+    overflow:hidden;
+    padding:20px;
+}
+
+.background{
+    position:absolute;
+    width:100%;
+    height:100%;
+    z-index:-1;
+}
+
+.circle{
+    position:absolute;
+    border-radius:50%;
+    background:rgba(255,255,255,0.07);
+    animation:float 8s infinite ease-in-out;
+}
+
+.circle:nth-child(1){
+    width:250px;
+    height:250px;
+    top:-60px;
+    left:-60px;
+}
+
+.circle:nth-child(2){
+    width:180px;
+    height:180px;
+    bottom:40px;
+    right:20px;
+}
+
+.circle:nth-child(3){
+    width:120px;
+    height:120px;
+    top:45%;
+    left:60%;
+}
+
+@keyframes float{
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-20px);
+    }
+}
+
+.container{
+    width:470px;
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,0.2);
+    border-radius:30px;
+    padding:28px;
+    color:white;
+    box-shadow:0 10px 40px rgba(0,0,0,0.4);
+}
+
+.header{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.header h1{
+    font-size:32px;
+    margin-bottom:10px;
+}
+
+#clock{
+    font-size:38px;
+    font-weight:700;
+    color:#7dd3fc;
+}
+
+#date{
+    margin-top:6px;
+    color:#d1d5db;
+}
+
+.goal-box{
+    background:rgba(255,255,255,0.1);
+    padding:18px;
+    border-radius:20px;
+    margin-bottom:20px;
+}
+
+.goal-top{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:12px;
+}
+
+.goal-top h2{
+    font-size:18px;
+}
+
+#progressText{
+    color:#facc15;
+    font-weight:600;
+}
+
+.progress-container{
+    width:100%;
+    height:18px;
+    background:rgba(255,255,255,0.2);
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.progress-bar{
+    height:100%;
+    width:0%;
+    border-radius:20px;
+    background:linear-gradient(90deg,#22c55e,#06b6d4);
+    transition:0.5s;
+}
+
+.stats{
+    margin-top:15px;
+    display:flex;
+    justify-content:space-between;
+    text-align:center;
+}
+
+.stats div{
+    flex:1;
+}
+
+.stats h3{
+    font-size:22px;
+}
+
+.stats p{
+    font-size:13px;
+    color:#cbd5e1;
+}
+
+.input-section{
+    display:flex;
+    gap:10px;
+    margin-top:20px;
+}
+
+.input-section input{
+    flex:1;
+    padding:14px;
+    border:none;
+    border-radius:15px;
+    outline:none;
+    background:rgba(255,255,255,0.15);
+    color:white;
+    font-size:15px;
+}
+
+.input-section input::placeholder{
+    color:#d1d5db;
+}
+
+.input-section button{
+    padding:14px 18px;
+    border:none;
+    border-radius:15px;
+    background:linear-gradient(135deg,#38bdf8,#6366f1);
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.input-section button:hover{
+    transform:scale(1.05);
+}
+
+.task-list{
+    list-style:none;
+    margin-top:20px;
+    max-height:320px;
+    overflow-y:auto;
+}
+
+.task{
+    background:rgba(255,255,255,0.1);
+    border-radius:16px;
+    padding:15px;
+    margin-bottom:12px;
+    animation:fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(10px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.task-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.task-text{
+    width:55%;
+    word-break:break-word;
+}
+
+.completed{
+    text-decoration:line-through;
+    opacity:0.5;
+}
+
+.pending{
+    color:#fca5a5;
+    font-size:13px;
+    margin-top:8px;
+}
+
+.task-date{
+    margin-top:5px;
+    font-size:12px;
+    color:#cbd5e1;
+}
+
+.actions button{
+    border:none;
+    padding:7px 10px;
+    border-radius:10px;
+    margin-left:5px;
+    cursor:pointer;
+    color:white;
+    transition:0.3s;
+}
+
+.complete-btn{
+    background:#22c55e;
+}
+
+.edit-btn{
+    background:#f59e0b;
+}
+
+.delete-btn{
+    background:#ef4444;
+}
+
+.actions button:hover{
+    transform:scale(1.1);
+}
+
+.motivation{
+    text-align:center;
+    margin-top:18px;
+    color:#fde68a;
+    font-weight:500;
+}
+
+.reminder-box{
+    margin-top:20px;
+    background:rgba(255,255,255,0.08);
+    border-left:5px solid #f87171;
+    padding:12px;
+    border-radius:12px;
+    color:#fecaca;
+    font-size:14px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="background">
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+</div>
+
+<div class="container">
+
+    <div class="header">
+        <h1>🎯 Smart Goal Tracker</h1>
+        <div id="clock">00:00:00</div>
+        <div id="date">Loading Date...</div>
+    </div>
+
+    <div class="goal-box">
+
+        <div class="goal-top">
+            <h2>Daily Progress</h2>
+            <span id="progressText">0%</span>
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <div class="stats">
+
+            <div>
+                <h3 id="totalTasks">0</h3>
+                <p>Total</p>
+            </div>
+
+            <div>
+                <h3 id="completedTasks">0</h3>
+                <p>Completed</p>
+            </div>
+
+            <div>
+                <h3 id="pendingTasks">0</h3>
+                <p>Pending</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="input-section">
+
+        <input type="text"
+        id="taskInput"
+        placeholder="Enter your task">
+
+        <button onclick="addTask()">
+            Add
+        </button>
+
+    </div>
+
+    <ul class="task-list" id="taskList"></ul>
+
+    <div class="reminder-box" id="reminderBox">
+        🔔 No pending tasks reminder
+    </div>
+
+    <div class="motivation" id="motivation">
+        🚀 Complete your goals step by step
+    </div>
+
+</div>
+
+<script>
+
+let total = 0;
+let completed = 0;
+
+function updateDateTime(){
+
+    const now = new Date();
+
+    let hours =
+    String(now.getHours()).padStart(2,'0');
+
+    let minutes =
+    String(now.getMinutes()).padStart(2,'0');
+
+    let seconds =
+    String(now.getSeconds()).padStart(2,'0');
+
+    document.getElementById("clock").innerText =
+    `${hours}:${minutes}:${seconds}`;
+
+    const options = {
+        weekday:'long',
+        year:'numeric',
+        month:'long',
+        day:'numeric'
+    };
+
+    document.getElementById("date").innerText =
+    now.toLocaleDateString('en-US',options);
+}
+
+setInterval(updateDateTime,1000);
+
+function addTask(){
+
+    const input =
+    document.getElementById("taskInput");
+
+    const text =
+    input.value.trim();
+
+    if(text === ""){
+        alert("Please enter a task");
+        return;
+    }
+
+    total++;
+
+    const now =
+    new Date();
+
+    const taskDate =
+    now.toLocaleString();
+
+    const li =
+    document.createElement("li");
+
+    li.className = "task";
+
+    li.innerHTML = `
+
+        <div class="task-top">
+
+            <span class="task-text">
+                ${text}
+            </span>
+
+            <div class="actions">
+
+                <button class="complete-btn"
+                onclick="toggleComplete(this)">
+                    ✔
+                </button>
+
+                <button class="edit-btn"
+                onclick="editTask(this)">
+                    ✏
+                </button>
+
+                <button class="delete-btn"
+                onclick="deleteTask(this)">
+                    🗑
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="task-date">
+            📅 Added: ${taskDate}
+        </div>
+
+        <div class="pending">
+            ⏳ Pending Task
+        </div>
+
+    `;
+
+    document.getElementById("taskList")
+    .prepend(li);
+
+    input.value = "";
+
+    updateProgress();
+
+    saveTasks();
+
+    checkPendingReminder();
+}
+
+function toggleComplete(button){
+
+    const task =
+    button.parentElement.parentElement
+    .querySelector(".task-text");
+
+    const pendingText =
+    button.parentElement.parentElement
+    .parentElement
+    .querySelector(".pending");
+
+    if(task.classList.contains("completed")){
+
+        task.classList.remove("completed");
+
+        pendingText.innerHTML =
+        "⏳ Pending Task";
+
+        completed--;
+
+    }else{
+
+        task.classList.add("completed");
+
+        pendingText.innerHTML =
+        "✅ Task Completed";
+
+        completed++;
+    }
+
+    updateProgress();
+
+    saveTasks();
+
+    checkPendingReminder();
+}
+
+function editTask(button){
+
+    const task =
+    button.parentElement.parentElement
+    .querySelector(".task-text");
+
+    let updated =
+    prompt("Edit task",task.innerText);
+
+    if(updated !== null && updated.trim() !== ""){
+
+        task.innerText = updated;
+
+        saveTasks();
+    }
+}
+
+function deleteTask(button){
+
+    const li =
+    button.parentElement.parentElement.parentElement;
+
+    const task =
+    li.querySelector(".task-text");
+
+    if(task.classList.contains("completed")){
+        completed--;
+    }
+
+    total--;
+
+    li.remove();
+
+    updateProgress();
+
+    saveTasks();
+
+    checkPendingReminder();
+}
+
+function updateProgress(){
+
+    let percent = 0;
+
+    if(total > 0){
+
+        percent =
+        Math.round((completed / total) * 100);
+    }
+
+    document.getElementById("progressBar")
+    .style.width = percent + "%";
+
+    document.getElementById("progressText")
+    .innerText = percent + "%";
+
+    document.getElementById("totalTasks")
+    .innerText = total;
+
+    document.getElementById("completedTasks")
+    .innerText = completed;
+
+    document.getElementById("pendingTasks")
+    .innerText = total - completed;
+
+    const motivation =
+    document.getElementById("motivation");
+
+    if(percent === 100 && total > 0){
+
+        motivation.innerText =
+        "🏆 Excellent! You completed all goals today";
+
+    }else if(percent >= 75){
+
+        motivation.innerText =
+        "🔥 Amazing progress! Almost done";
+
+    }else if(percent >= 50){
+
+        motivation.innerText =
+        "💪 Halfway completed. Keep moving";
+
+    }else{
+
+        motivation.innerText =
+        "🚀 Stay consistent and complete your tasks";
+    }
+}
+
+function checkPendingReminder(){
+
+    const pending =
+    total - completed;
+
+    const reminder =
+    document.getElementById("reminderBox");
+
+    if(pending > 0){
+
+        reminder.innerHTML =
+        `🔔 You still have ${pending} pending task(s) to complete today`;
+
+    }else if(total > 0){
+
+        reminder.innerHTML =
+        "🎉 No pending tasks remaining";
+
+    }else{
+
+        reminder.innerHTML =
+        "📌 Add tasks to start tracking goals";
+    }
+}
+
+function saveTasks(){
+
+    localStorage.setItem(
+        "taskData",
+        document.getElementById("taskList").innerHTML
+    );
+
+    localStorage.setItem("totalTasks",total);
+
+    localStorage.setItem("completedTasks",completed);
+}
+
+function loadTasks(){
+
+    const savedTasks =
+    localStorage.getItem("taskData");
+
+    if(savedTasks){
+
+        document.getElementById("taskList").innerHTML =
+        savedTasks;
+    }
+
+    total =
+    Number(localStorage.getItem("totalTasks")) || 0;
+
+    completed =
+    Number(localStorage.getItem("completedTasks")) || 0;
+
+    updateProgress();
+
+    checkPendingReminder();
+}
+
+updateDateTime();
+
+loadTasks();
+
+</script>
+
+</body>
+</html>
